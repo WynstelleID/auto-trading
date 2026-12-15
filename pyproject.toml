@@ -1,0 +1,30 @@
+[project]
+name = "autotrader"
+version = "0.1.0"
+description = "Indodax crypto spot trading bot: backtest and paper trading"
+readme = "README.md"
+authors = [
+    { name = "WynstelleID", email = "setiyawandandi@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "quant-trading-math",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+autotrader = "autotrader:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+quant-trading-math = { git = "https://github.com/51bodila/quant-trading-math", rev = "19e52378e8ac499bd833d51c35bb6efbadf4315c" }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
